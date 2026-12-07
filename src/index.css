@@ -1,0 +1,113 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+/* Hallmark · route: custom (bespoke) · structure: iOS mobile music player with liquid-glass bottom dock · idea: "tactile Dieter Rams orange-and-alabaster player with WebGL2 refracting glass controls"
+ * paper: oklch(97.5% 0.006 70) · accent: oklch(54.0% 0.195 40) · display: Bricolage Grotesque · body: Geist
+ * axes: light / geometric-sans / warm · studied: no · context: inferred · v1.1.0
+ * contrast: pass (40–41) · mobile: pass (34, 49, 50–57) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · icons: pass (30)
+ */
+
+@import "tailwindcss";
+@import "../tokens.css";
+
+html {
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display-heading {
+  font-family: var(--font-display);
+  font-style: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus appears immediately with no transition on outline; kept in base layer so component utilities like outline-none still apply */
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex], [role="tab"], [role="radio"], [role="button"]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal album shelves while keeping swipe scroll */
+.shelf-scroll {
+  scrollbar-width: none;
+}
+.shelf-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes tab-slide-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tab-slide-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tab-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tab-slide-right {
+  animation: tab-slide-from-right var(--dur-short) var(--ease-out) both;
+}
+
+.tab-slide-left {
+  animation: tab-slide-from-left var(--dur-short) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+  .tab-slide-right,
+  .tab-slide-left {
+    animation: tab-fade 150ms linear both;
+  }
+}

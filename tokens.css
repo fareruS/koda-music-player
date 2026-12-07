@@ -1,0 +1,80 @@
+:root {
+  /* Surfaces — warm tinted alabaster & soft linen (no pure white) */
+  --color-paper: oklch(97.5% 0.006 70);
+  --color-surface: oklch(99.0% 0.004 70);
+  --color-paper-2: oklch(94.5% 0.009 68);
+  --color-paper-3: oklch(90.5% 0.012 65);
+  --color-rule: oklch(86.5% 0.010 68);
+  --color-rule-soft: oklch(91.5% 0.008 68);
+
+  /* Ink — warm charcoal (no pure black) */
+  --color-ink: oklch(19.0% 0.012 50);
+  --color-ink-2: oklch(38.0% 0.012 55);
+  --color-muted: oklch(49.0% 0.010 58);
+
+  /* Accent & Complementary Palette — flat solid OKLCH, zero gradients */
+  --color-accent: oklch(54.0% 0.195 40);
+  --color-accent-hover: oklch(49.0% 0.195 40);
+  --color-accent-soft: oklch(94.5% 0.040 48);
+  --color-accent-ink: oklch(98.5% 0.005 70);
+
+  --color-complement: oklch(46.0% 0.075 235);
+  --color-complement-soft: oklch(93.5% 0.018 235);
+  --color-sage: oklch(46.0% 0.065 155);
+  --color-terracotta: oklch(52.0% 0.125 32);
+  --color-focus: oklch(58.0% 0.210 40);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+  --font-body: 'Geist', ui-sans-serif, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Type Scale (1.25 ratio) */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-display: clamp(1.875rem, 4vw + 1rem, 2.375rem);
+
+  /* 4pt Spacing Scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Radii & Rules */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+  --rule-hairline: 1px solid var(--color-rule-soft);
+  --rule-strong: 1px solid var(--color-rule);
+  --shadow-dock: 0 6px 24px oklch(19% 0.012 50 / 0.08);
+  --shadow-cover: 0 14px 36px oklch(19% 0.012 50 / 0.12);
+
+  /* Named Z-Index Scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 360ms;
+}
